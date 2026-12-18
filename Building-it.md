@@ -1,0 +1,93 @@
+## From the source
+
+```sh
+git clone --recurse-submodules https://github.com/indevlin/proprietor.git
+cd proprietor
+scripts/build.sh --deps
+```
+
+Pressroom, the website engine, is the submodule `vendor/pressroom`. In a copy that was
+cloned without it: `git submodule update --init`.
+
+`python3 run.py` runs it without building: with nothing after it the window, else a
+command. It needs the packages that `--deps` installs, and Python 3.12 or later.
+
+`scripts/build.sh` (Linux, macOS) and `scripts/build.ps1` (Windows) make one
+application for the computer they run on. It's put in `dist/` once it has said the right
+version, made a business with an invoice and a website and opened its window:
+
+| | |
+|---|---|
+| `Proprietor-VERSION-linux`, `-windows.exe`, `-macos.app` | the application |
+| `Proprietor-VERSION-PLATFORM.tar.gz` or `.zip` | the same with its licenses; on Linux also a menu entry and `install.sh` |
+| `Proprietor-VERSION-PLATFORM.sha256` | checksums of both |
+
+| Option | |
+|---|---|
+| `--deps`, `-Deps` | installs the Python packages it needs first |
+| `--check`, `-Check` | runs the tests first |
+| `--clean`, `-Clean` | empties `build/` and `dist/` first |
+| `--no-archive`, `-NoArchive` | the application alone |
+| `--install`, `-Install` | installs it for you as well: `~/.local/bin` on Linux, `~/Applications` on macOS, `%LOCALAPPDATA%\Programs` on Windows |
+| `--prefix DIR`, `-Prefix DIR` | another folder to install in |
+
+Python is `$PYTHON`, else the active virtual environment, else `python3` on PATH.
+`packaging/about.py` has what is particular to Proprietor, and `packaging/app.spec` what
+goes in the application. A Linux build runs where the system's C library is at least as new as on
+the computer that built it.
+
+## Pango
+
+PDFs are made by WeasyPrint, which uses Pango. The application contains the copy on the
+computer that built it:
+
+| | |
+|---|---|
+| Arch | `sudo pacman -S pango` |
+| Debian, Ubuntu | `sudo apt-get install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0` |
+| macOS | `brew install pango`, and `export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib"`, then `python3 scripts/build.py` in place of `scripts/build.sh`, which macOS keeps that setting from |
+| Windows | [MSYS2](https://www.msys2.org), then `pacman -S mingw-w64-ucrt-x86_64-pango`, with `C:\msys64\ucrt64\bin` on PATH |
+
+On Ubuntu 22.04 the last of the Debian packages is part of `libharfbuzz0b`.
+
+## Checking a download
+
+Beside the archives on the releases page is `Proprietor-VERSION.sha256`, with the checksum of
+each. In the folder you downloaded them to:
+
+```
+sha256sum -c --ignore-missing Proprietor-VERSION.sha256
+```
+
+When there's a `Proprietor-VERSION.sha256.sig` too, it shows the list came from Indevlin. With
+`signing/allowed_signers` from this repository:
+
+```
+ssh-keygen -Y verify -f signing/allowed_signers -I indevlin-vcs@indevlin.com \
+    -n proprietor.release -s Proprietor-VERSION.sha256.sig < Proprietor-VERSION.sha256
+```
+
+## Releases on GitHub
+
+`.github/workflows/release.yml` builds all three when a tag named for the version, such as
+`20261217`, is pushed. It checks the tag against the `version` file, runs the tests, builds
+on Ubuntu 22.04, Windows and macOS (Apple silicon), and publishes a release with that
+version's part of the changelog. If one of them fails nothing is published. Pushing the
+tag again rebuilds it and replaces the files.
+
+**Actions > Release > Run workflow** on a branch builds the same files without publishing
+them; they're kept with the run.
+
+It works with no secrets. With these, in **Settings > Secrets and variables > Actions**, it
+does more:
+
+| Secret | |
+|---|---|
+| `SIGNING_KEY` | signs the checksums: the private half, without a passphrase, of `signing/id_ed25519_signing.pub` |
+| `DISCORD_WEBHOOK_URL` | posts a new release's part of the changelog there |
+
+## The wiki
+
+`.github/workflows/wiki.yml` copies the README, the changelog and `docs/` to the wiki when
+they change on `main`. Edit them here, not there. GitHub makes a wiki's repository when its
+first page is saved, so that has to be done by hand once: **Wiki > Create the first page**.

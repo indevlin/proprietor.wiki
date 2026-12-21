@@ -37,9 +37,12 @@ Below each customer's details are their orders. **Start an order** begins one fo
 
 ## Catalog, Brand, Website
 
-These are the same panels Pressroom has, and their help is under **The website** in
-Help: [Folders, categories and tags](Catalog-brand-and-website#pages-categories-and-tags) are there too. The catalog's form has one more section here, **Recipe and costs**, for
-things made to order. It's never published.
+**Catalog** and **Brand** edit what's in `records/catalog/` and `brand/`. The catalog's form
+has one more section here, **Recipe and costs**, for things made to order. It's never
+published.
+
+**Website** opens the site in Pressroom, previews it, checks it and publishes it; see
+[Catalog, brand and website](Catalog-brand-and-website).
 
 ![An item in the catalog](https://raw.githubusercontent.com/indevlin/proprietor/main/docs/images/catalog.png)
 

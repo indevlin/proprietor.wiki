@@ -1,7 +1,7 @@
 # Proprietor
 
 [![Release](https://img.shields.io/github/v/release/indevlin/proprietor?style=flat-square)](https://github.com/indevlin/proprietor/releases)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue?style=flat-square)](Getting-started)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-blue?style=flat-square)](Getting-started)
 [![License](https://img.shields.io/github/license/indevlin/proprietor?style=flat-square)](https://github.com/indevlin/proprietor/blob/main/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Indevlin-5865F2?style=flat-square)](https://discord.indevlin.com)
 
@@ -30,7 +30,7 @@ else, use Pressroom by itself.
 
 ## Install
 
-Download the archive for Linux, Windows or macOS from the
+Download the archive for Linux or Windows from the
 [releases page](https://github.com/indevlin/proprietor/releases), unpack it, and run
 `proprietor`. With nothing after it, it opens the window.
 [Getting started](Getting-started) has the details for each system.
@@ -50,7 +50,7 @@ scripts/build.sh --deps               # one binary, in dist/
 python3 -m pytest
 ```
 
-PDFs need Pango on the computer that builds it. That, the options, Windows and macOS, and
+PDFs need Pango on the computer that builds it. That, the options, Windows, and
 how releases are made are in [docs/packaging.md](Building-it).
 
 The name is in `src/proprietor/identity.py` and nowhere else in the code. For a fork with
